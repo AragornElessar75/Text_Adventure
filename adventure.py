@@ -1,3 +1,5 @@
+import os
+
 from combat import combat
 from enemy import create_enemy
 from player import create_player
@@ -7,56 +9,71 @@ def adventure():
     hero = create_player()
     inventory = []
     rooms = {
-        "hall": {
-            "south": "kitchen",
-            "east": "dining room",
-            "west": "lounge",
-        },
-        "kitchen": {
-            "north": "hall",
-            "west": "pantry",
-            "enemy": "troll",
-        },
-        "dining room": {
-            'west': 'hall',
-            'south': 'garden',
-        },
-        "lounge": {
-            "east" : "hall",
-            "enemy" : "goblin",
-            "item" : "treasure",
-        },
-        "garden": {
-            'north': 'dining room',
-        },
-        "pantry": {
-            "east": "kitchen",
-            "item": "key",
-        },
-    }
+            "hall": {
+                "south": "kitchen",
+                "east": "dining room",
+                "west": "lounge",
+            },
+            "kitchen": {
+                "north": "hall",
+                "west": "pantry",
+                "enemy": "troll",
+            },
+            "dining room": {
+                'west': 'hall',
+                'south': 'garden',
+            },
+            "lounge": {
+                "east" : "hall",
+                "enemy" : "goblin",
+                "item" : "treasure",
+            },
+            "garden": {
+                'north': 'dining room',
+            },
+            "pantry": {
+                "east": "kitchen",
+                "item": "key",
+            },
+        }
     current_room = "hall"
+    os.system("clear")
 
-    print("""
-        Adventure
-        ========
-        Commands:
-        go [direction]
-        get [item]
-    """)
-    print(f"{hero.name} : Speed {hero.speed} : Strength {hero.strength} : Magic {hero.magic}")
+    def showInstructions():
+        print("""
+            Adventure
+            ========
+            Commands:
+            go [direction]
+            get [item]
+        """)
+        print(f"{hero.name} : Speed {hero.speed} : Strength {hero.strength} : Magic {hero.magic}")
+
+    def showStatus():
+        directions = []
+        for key in rooms[current_room]:
+            if key == "enemy" or key == "item":
+                continue
+            directions.append(key)
+
+        print("---------------------------")
+        print("You are in the " + current_room)
+        print("Directions : " + ", ".join(directions))
+        print("Inventory : " + str(inventory))
+        if "item" in rooms[current_room]:
+            print("You see a " + rooms[current_room]["item"])
+        print("---------------------------")
 
     while True:
-        print('---------------------------')
-        print('You are in the ' + current_room.title())
-        print('Inventory : ' + str(inventory))
-        if 'item' in rooms[current_room]:
-            print('You see a ' + rooms[current_room]['item'])
-        print('---------------------------')
+        showInstructions()
+        showStatus()
 
         move = ''
         while move == '':
             move = input('>')
         move = move.lower().split(' ', 1)
+        os.system("clear")
+
 
         if len(move) < 2:
             print('Type a command and a target, e.g. "go south".')
@@ -94,3 +111,7 @@ def adventure():
                 del rooms[current_room]['item']
             else:
                 print("Can't get " + target + '!')
+
+        if current_room == 'garden' and 'key' in inventory and 'treasure' in inventory:
+            print('You escaped the house using the key on the garden gate with the treasure... YOU WIN!')
+            break
