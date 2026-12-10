@@ -13,7 +13,6 @@ def create_player() -> Player:
     print(f"Greetings, {name}. Your quest begins...")
     print("-----------------------------------------")
 
-    # Keep asking until the player picks a valid class
     valid_classes = ("warrior", "ranger", "wizard")
     while True:
         choice = input("Please pick either Warrior, Ranger or Wizard: ").strip().lower()
@@ -29,7 +28,6 @@ def create_player() -> Player:
 
     player = Player(name, speed, strength, magic)
 
-    # Apply the class bonuses/penalties
     if choice == "warrior":
         player.warrior()
     elif choice == "ranger":
